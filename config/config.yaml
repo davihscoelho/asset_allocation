@@ -1,19 +1,40 @@
-# Caminhos dos arquivos
+# Configuração única do projeto. Caminhos relativos à raiz do projeto.
+
 paths:
-  retornos_raw: "data/silver/retornos.csv"
-  metricas_out: "data/silver/metricas_selecao.csv"
+  indices_raw: "data/raw/indices_aa.csv"                   # Economatica (entrada)
+  retornos: "data/silver/retornos.csv"                     # log-retornos por classe
+  metricas_ativos_out: "data/silver/metricas_selecao.csv"  # métricas por classe
   cov_out: "data/silver/cov_matrix.csv"
   corr_out: "data/silver/corr_matrix.csv"
+  periodos_out: "data/silver/retornos_periodo_{}.csv"      # {} = 1anos, 3anos, 5anos, 10anos
+  janelas_out: "data/gold/analise_retorno_janelas_rolantes.csv"
+  planilha_modelo: "docs/alocacao_2_potes_opcoes_1_e_2.xlsx"
+  metricas_portolio_out: "data/gold/metricas_portfolios.csv"        # métricas dos portfólios (saída pro BI)
+  portfolios_out: "data/gold/portfolios.csv"
+
+# Leitura da planilha modelo (fonte da verdade dos pesos)
+planilha:
+  aba_pesos: "modelo"
+  aba_ipca: "auxiliar"
+  pesos_skiprows: 31   # cabeçalho da Tabela 4 fica na linha 32
+  pesos_nrows: 9       # CASH até ALTER
+  pesos_colunas: "A:F"
+
+# Classe sintética ALTER
+alter_sintetico:
+  ativo_vol_ref: "FII"       # volatilidade copiada deste ativo
+  retorno_anual: 0.17        # CAGR alvo
+  seed: 42
 
 # De-Para: Economatica -> Classe de Ativo
-depara_economatica_classe:
+depara:
   "CDI Acumulado": "CASH"
   "IDA DI": "POS"
   "IRF-M": "PRE"
   "IMA-B": "IPCA_MEDIO"
   "IMA-B 5": "IPCA_CURTO"
   "IMA-B 5+": "IPCA_LONGO"
-  "IBOV": "RVBR"
+  "IBXX": "RVBR"
   "IFIX": "FII"
   "RFUS": "RFUS"
   "S&PREAL": "RVUS"
