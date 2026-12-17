@@ -1,0 +1,28 @@
+# Caminhos dos arquivos
+paths:
+  retornos_raw: "data/silver/retornos.csv"
+  metricas_out: "data/silver/metricas_selecao.csv"
+  cov_out: "data/silver/cov_matrix.csv"
+  corr_out: "data/silver/corr_matrix.csv"
+
+# De-Para: Economatica -> Classe de Ativo
+depara_economatica_classe:
+  "CDI Acumulado": "CASH"
+  "IDA DI": "POS"
+  "IRF-M": "PRE"
+  "IMA-B": "IPCA_MEDIO"
+  "IMA-B 5": "IPCA_CURTO"
+  "IMA-B 5+": "IPCA_LONGO"
+  "IBOV": "RVBR"
+  "IFIX": "FII"
+  "RFUS": "RFUS"
+  "S&PREAL": "RVUS"
+  "IPCA+12": "ALTER"
+
+# Agrupamento em Macro Classes
+macro_classe:
+  CAIXA: ["CASH", "POS"]
+  JUROS: ["PRE", "IPCA_CURTO", "IPCA_MEDIO", "IPCA_LONGO"]
+  BOLSA: ["RVBR", "FII"]
+  OFFSHORE: ["RFUS", "RVUS"]
+  ALTERNATIVO: ["ALTER"]

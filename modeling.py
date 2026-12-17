@@ -1,44 +1,30 @@
-from metricas import summary
+import yaml
 import pandas as pd
 import numpy as np
+import seaborn as sns
 import matplotlib.pyplot as plt
-import seaborn
-
-file_path = "data/silver/retornos.csv"
-df = pd.read_csv(file_path)
-df = df.set_index(df.iloc[:,0]).iloc[-120:,1:]
-tipo = "10anos"
-
-aux = (df.rolling(window=12).sum().apply(np.exp)-1).describe().T
-
-# np.exp(returns.cumsum())
-
-resp = summary(df, periods_per_year=12)
-resp.T.to_csv(f"data/silver/retornos_periodo_{tipo}.csv")
-aux.to_csv(("data/silver/analise_retorno_janelas_rolantes.csv"))
+from utils import carregar_config, calcular_metricas
 
 
-DEPARA_ECONOMATICA_CLASSE = {
-    "CDI Acumulado": "CASH",
-    "IDA DI": "POS",
-    "IRF-M": "PRE",
-    "IMA-B": "IPCA+",    
-    "IDIV": "RVBR",
-    "IFIX": "FII",
-    "RFUS": "RFUS",
-    "S&PREAL": "RVUS",
-    "IPCA+12": "ALTER",
-}
+# Carregar retornos
+cfg = carregar_config("config/config.yaml")
+df = pd.read_csv(cfg["paths"]["retornos_raw"], index_col=0).dropna()
+rets = df.rename(columns=cfg["depara_economatica_classe"])
 
-MACRO_CLASSE = {
-    "CRÉDITO":["CASH", "POS", "PRE", "IPCA+"],
-    "BOLSA": ["RVBR", "FII"],
-    "OFFSHORE": ["RFUS", "RVUS"],
-    "ALTERNATIVO": ["ALTER"]
-}
+# Carregar portfolios
+with open("config/portfolios.yaml", "r", encoding="utf-8") as f:
+    portfolios = yaml.safe_load(f)
 
-# rets.columns = (
-#     rets.columns
-#     .map(DEPARA_ECONOMATICA_CLASSE)
-#     .to_list()
-# )
+W = pd.DataFrame(portfolios).reindex(rets.columns).fillna(0)
+
+ret_portfolios = rets @ W
+
+calcular_metricas(ret_portfolios)
+# for name in W.columns:
+#     w = W[name].values
+#     var_p = w.T @ Sigma @ w          # Portfolio variance
+#     std_monthly[name] = np.sqrt(var_p).round(4)
+#     std_annual[name] = np.sqrt(var_p * 12).round(4)
+
+# weighted_metrics = W.T @ metricas.reindex(W.index)
+# w
